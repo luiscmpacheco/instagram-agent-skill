@@ -5,7 +5,8 @@ description: >-
   worked, why, and what to stop making. Use when the user pastes their
   Instagram insights or past posts and asks "what's working", "why did this
   flop", "read my analytics", "audit my content", or wants to know what to do
-  more of.
+  more of. With the Social Manager app connected it reads the real numbers
+  itself.
 ---
 
 # ig-audit
@@ -15,6 +16,28 @@ rule in every Instagram guide, including the ones in this pack, is a prior.
 The user's own last 30 posts are the evidence.
 
 ## Input
+
+### From Social Manager, when available
+
+Read `instagram/social-manager.md`, then pull the real numbers instead of
+asking for screenshots:
+
+1. `get_account_performance` for each of the last three months - posts,
+   interactions, engagement rate, reach, followers gained and lost,
+   performance by post type, best and worst posts, best day and period,
+   audience and the automatic notes.
+2. `list_content` with status `PUBLISHED` (page through all of them, at most
+   the last 90 days), then `get_post_performance` on those ids (up to 100 per
+   call): likes, comments, shares, saves, reach, views, watch time.
+3. `get_best_times` for days and hours, checked last as below.
+
+Use the account's median reach or views as the baseline for the outlier
+multiple. Where a metric does not exist in the data (hold at 3 seconds,
+non-follower share, follows per post), say it is missing and ask for the
+screenshot only for the top and bottom reels. If the account is in
+`needsReconnect`, say the latest numbers may be missing.
+
+### Otherwise
 
 Ask for whichever the user has:
 
@@ -98,6 +121,11 @@ WHAT THE DATA SAYS
 STOP: listicles.
 DO MORE: the ones with a cost you paid and a number attached.
 ```
+
+Update `instagram/voice.md` with what the audit proved: rewrite its section
+"O que funciona (dados de ...)" with the themes and formats that worked and
+what to avoid, each with its number, and put the audited months in the heading. Show the diff and ask
+before saving. Do not change anything in the app.
 
 Then hand the conclusions to `/ig-plan` so next week is built on the user's own
 evidence rather than on defaults, and to `/ig-viral` so the swipe file gets
