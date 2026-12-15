@@ -3,7 +3,7 @@
 Perfil de voz que todas as skills `ig-*` leem antes de escrever. Preenchido a
 15/12/2026 a partir das 28 publicações marcadas como publicadas na app Social
 Manager (out a dez 2026), do perfil de marca da conta e dos dados de novembro.
-O que não dá para tirar das publicações está marcado "por confirmar".
+Cara na câmara e número de sessões confirmados pelo Luís.
 
 ## Quem sou
 
@@ -50,8 +50,7 @@ O que não dá para tirar das publicações está marcado "por confirmar".
   e 👇🏻 📩 ➡️ para apontar o pedido.
 - **Hashtags:** até 5, no fim. Mais usadas: #organizacao #organizacaoprofissional
   #maternidade #margemsul #maeslisboa #organizacaodecasa #casaorganizada.
-- **Cara na câmara / voz off:** por confirmar (os reels de apresentação são
-  vídeos dela, mas não se vê pela app se fala para a câmara).
+- **Cara na câmara:** sim, fala para a câmara nos reels.
 - **Três legendas que soam mesmo a mim:**
 
   > A casa desorganizada não é um reflexo de quem tu és, mas de uma fase
@@ -101,7 +100,8 @@ O que não dá para tirar das publicações está marcado "por confirmar".
 - Testemunhos de famílias (carrossel "Testemunhos", 13/12/2026, e no site).
 - Antes e depois reais: quarto de bebé (11/12), cozinha (05/11).
 - Embaixadora MaPa desde dezembro de 2026.
-- Números de clientes ou sessões feitas: por confirmar.
+- 5 sessões de organização feitas (dez 2026; o negócio ainda está a começar).
+  Não inflacionar: dizer "as primeiras famílias", não "dezenas de clientes".
 
 ## O pedido (CTA)
 
