@@ -14,6 +14,34 @@ executed. Run it once a week, on the same day.
 
 ## Input
 
+### First, the numbers (Social Manager)
+
+If the Social Manager MCP tools are available, read
+`instagram/social-manager.md` and pull the account's own evidence before
+deciding anything:
+
+1. `get_account_briefing` - brand profile, content types and networks
+   (slugs), active campaigns, the calendar for the coming days with free days,
+   recent cadence, the backlog of ideas, and the style of the last posts. If
+   `calendar.complete` or `backlog.truncated` come back false, ask for more.
+2. `get_account_performance` for the current month and the one before -
+   performance by post type, best and worst posts, best day and period, peak
+   online hour, audience.
+3. `get_best_times` - peak online hours and the weekdays above the account's
+   average (`vsAverage`), with how many posts each is based on.
+4. `list_content` with status `PUBLISHED` for the last 60 days, then
+   `get_post_performance` on those ids, to see which themes and formats earned
+   saves, shares and comments.
+
+Turn that into four lines at the top of the plan: **repeat** (what worked, with
+the number), **avoid** (what did not), **when** (days and hours from the data),
+and **gaps** (free days in the calendar, ideas already in the backlog that fit
+this week). Use backlog ideas before inventing new ones, and never plan on a day
+that already has a post. If the evidence rests on fewer than 10 posts, say so.
+
+If the account appears in `needsReconnect` (from `get_inbox_summary`), warn that
+the numbers may be stale.
+
 If `~/.claude/instagram/voice.md`, `swipe.md` and `log.md` exist, read them.
 The swipe file is the user's own evidence from `/ig-viral` about which formulas
 are landing in their niche right now, and it outranks anything in this file.
@@ -62,6 +90,11 @@ their hooks work, they are polishing the wrong thing, and you should say so.
 
 Anchor times to the audience's timezone, not the user's, if those differ.
 
+When Social Manager data exists, use it instead of these defaults: pick the
+hours from `peakOnlineHours` and the days from `bestWeekdays`, and say how many
+posts each is based on. A weekday "1.6x the average" from two posts is a hint,
+not a rule.
+
 ## The engagement round, which is not optional
 
 20 minutes a day, before posting, not after. Build a list of 10:
@@ -96,5 +129,26 @@ Say "write Tuesday" and I will draft it.
 ```
 
 Write the plan to `~/.claude/instagram/plan.md` so the other skills can read
-it. Nothing is scheduled or posted anywhere. This is a plan and the user runs
 it.
+
+## Into the app's calendar
+
+When the Social Manager tools are available, offer to put the week in the app
+as ideas. Only after the user says yes:
+
+1. Build one item per post (stories and engage-only days stay out):
+   - `title`: the angle, short (e.g. "Reel: o sistema dos brinquedos").
+   - `contentTypeSlug`: `reel`, `carousel`, `post` or `story`, from the briefing.
+   - `platformSlugs`: `["instagram"]`, plus `facebook` only if asked.
+   - `scheduledAt`: the slot's date and time, ISO 8601 with the Lisbon offset.
+   - `description`: the caption draft if one exists, otherwise leave it out.
+   - `notes`: type (Proof/Teach/...), hook formula number, the evidence behind
+     the slot, and the keyword (e.g. CASA, EU QUERO) if the post has one.
+   - `campaignId` only if a campaign from the briefing fits.
+2. Run `check_ideas` with the same items. Fix every error; show the warnings
+   (collisions, busy days, titles too close to existing posts) and adjust.
+3. Call `create_content_ideas` once with all items, then list the `url` of
+   each idea so the user can review it in the app.
+
+This creates ideas only. Nothing is scheduled, approved or posted, and the
+skill never edits or deletes existing posts. The user runs the plan.

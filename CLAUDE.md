@@ -21,6 +21,9 @@ Este repositório traz 13 skills de Instagram (`skills/ig-*`). Estão ligadas em
   `hookscore.py`, `humanize.py` e `detect.py`, que em PT só tiram travessões e
   caracteres invisíveis com fiabilidade. Tratar essas notas como indicativas.
 - **Nada é publicado automaticamente.** As skills entregam texto pronto a copiar.
-  Se o Luís pedir, guardar o resultado como ideia na app Social Manager (conta
-  "Carolina Oliveira — Organização Profissional") com as ferramentas MCP.
+- **App Social Manager:** as skills leem os números, os melhores horários e a
+  caixa de entrada da conta "Carolina Oliveira — Organização Profissional" pelo
+  MCP, e o `/ig-plan` pode criar as ideias da semana na agenda depois de um
+  "sim". Só ler e criar ideias: nunca publicar, editar nem apagar. As regras e
+  as ferramentas estão em `instagram/social-manager.md`.
 - Não falar de bebés de forma muito específica, exceto no tema do ebook.
