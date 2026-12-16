@@ -27,3 +27,6 @@ Este repositório traz 13 skills de Instagram (`skills/ig-*`). Estão ligadas em
   "sim". Só ler e criar ideias: nunca publicar, editar nem apagar. As regras e
   as ferramentas estão em `instagram/social-manager.md`.
 - Não falar de bebés de forma muito específica, exceto no tema do ebook.
+- **Posts para vender os serviços:** usar o prompt em
+  `instagram/prompt-posts-venda.md` (papel de especialista em vendas e
+  posicionamento, dados da conta, ângulos, CTA de um toque e entregáveis).
